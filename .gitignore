@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- OCT-Lens ---
+data/raw/
+data/processed/
+outputs/
+checkpoints/
+wandb/
+*.pt
+*.pth

@@ -1,0 +1,27 @@
+# Disease classification on Kermany OCT2017 (CNV / DME / DRUSEN / NORMAL)
+experiment_name: cls_resnet18_oct2017
+seed: 42
+task: classification
+
+data:
+  root: data/raw/OCT2017
+  classes: [CNV, DME, DRUSEN, NORMAL]
+  image_size: 224
+  val_fraction: 0.1
+  exclude_test_patients: true   # drop train images from patients in the official test set
+  num_workers: 4
+
+model:
+  name: resnet18        # any timm model name
+  pretrained: true
+  num_classes: 4
+
+train:
+  epochs: 20
+  batch_size: 64
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  optimizer: adamw
+  scheduler: cosine
+
+output_dir: outputs/cls_resnet18_oct2017

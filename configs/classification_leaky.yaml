@@ -1,0 +1,27 @@
+# Same as classification.yaml, but keeps test patients in training to measure the effect of split leakage
+experiment_name: cls_resnet18_oct2017_leaky
+seed: 42
+task: classification
+
+data:
+  root: data/raw/OCT2017
+  classes: [CNV, DME, DRUSEN, NORMAL]
+  image_size: 224
+  val_fraction: 0.1
+  exclude_test_patients: false
+  num_workers: 4
+
+model:
+  name: resnet18        # any timm model name
+  pretrained: true
+  num_classes: 4
+
+train:
+  epochs: 20
+  batch_size: 64
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  optimizer: adamw
+  scheduler: cosine
+
+output_dir: outputs/cls_resnet18_oct2017_leaky
