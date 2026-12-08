@@ -45,9 +45,10 @@ Classification uses ResNet-18 (ImageNet-pretrained, 224 px), with the checkpoint
 
 **Key finding:** the same model drops from 0.988 to 0.806 macro-F1 on OCTDL, scans from a different device (Optovue) and clinic. Most of the drop comes from early AMD: only 47% of drusen scans are recognized, and 42% are called CNV. With CNV and drusen merged into one AMD class, macro-F1 is 0.885, so the model still finds AMD on the new device but cannot tell its stages apart. 9% of normal scans are called DME.
 
-<img src="docs/figures/domain_shift.png" alt="Performance on a new OCT device" width="520">
-
-<img src="docs/figures/confusion_matrices.png" alt="Confusion matrices on OCT2017 and OCTDL" width="650">
+<p>
+<img src="docs/figures/domain_shift.png" alt="Performance on a new OCT device" width="330">
+<img src="docs/figures/confusion_matrices.png" alt="Confusion matrices on OCT2017 and OCTDL" width="515">
+</p>
 
 **Where the model looks (Grad-CAM).** On OCT2017 the heatmaps fall on the lesion for CNV, the intraretinal cysts for DME and the RPE bumps for drusen. On OCTDL the model still attends to the RPE in drusen scans it misclassifies, yet calls them CNV with near-certain confidence.
 
