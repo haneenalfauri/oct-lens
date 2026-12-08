@@ -47,7 +47,7 @@ Classification uses ResNet-18 (ImageNet-pretrained, 224 px), with the checkpoint
 
 <img src="docs/figures/domain_shift.png" alt="Performance on a new OCT device" width="520">
 
-![Confusion matrices on OCT2017 and OCTDL](docs/figures/confusion_matrices.png)
+<img src="docs/figures/confusion_matrices.png" alt="Confusion matrices on OCT2017 and OCTDL" width="650">
 
 **Where the model looks (Grad-CAM).** On OCT2017 the heatmaps fall on the lesion for CNV, the intraretinal cysts for DME and the RPE bumps for drusen. On OCTDL the model still attends to the RPE in drusen scans it misclassifies, yet calls them CNV with near-certain confidence.
 
