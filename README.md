@@ -45,7 +45,7 @@ Classification uses ResNet-18 (ImageNet-pretrained, 224 px), with the checkpoint
 
 **Key finding:** the same model drops from 0.988 to 0.806 macro-F1 on OCTDL, scans from a different device (Optovue) and clinic. Most of the drop comes from early AMD: only 47% of drusen scans are recognized, and 42% are called CNV. With CNV and drusen merged into one AMD class, macro-F1 is 0.885, so the model still finds AMD on the new device but cannot tell its stages apart. 9% of normal scans are called DME.
 
-![Performance on a new OCT device](docs/figures/domain_shift.png)
+<img src="docs/figures/domain_shift.png" alt="Performance on a new OCT device" width="520">
 
 ![Confusion matrices on OCT2017 and OCTDL](docs/figures/confusion_matrices.png)
 
