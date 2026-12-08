@@ -21,7 +21,7 @@ Upload one OCT B-scan and the app shows the predicted class (CNV, DME, drusen or
 To run it on your own computer:
 
 1. Install the project with the app extras (see [Quickstart](#quickstart)): `pip install -e ".[app]"`
-2. Train a model, or place a checkpoint at `outputs/cls_resnet18_oct2017/best.pt`. Another path can be set with the `OCTLENS_CHECKPOINT` environment variable.
+2. Nothing else to set up: on first run the app downloads the trained model (`best.pt`) from the [v1.0 release](https://github.com/haneenalfauri/oct-lens/releases/tag/v1.0) into `outputs/cls_resnet18_oct2017/`. To use your own model instead, train one or set the `OCTLENS_CHECKPOINT` environment variable to its path.
 3. Start the app from the repository folder:
 
    ```bash
@@ -67,6 +67,14 @@ Classification uses ResNet-18 (ImageNet-pretrained, 224 px), with the checkpoint
 </details>
 
 Regenerate the figures with `python scripts/make_figures.py` and `python scripts/make_gradcam.py`.
+
+## Trained model
+
+The trained classifier used for all results above is published with the [v1.0 release](https://github.com/haneenalfauri/oct-lens/releases/tag/v1.0) as [`best.pt`](https://github.com/haneenalfauri/oct-lens/releases/download/v1.0/best.pt). It is the patient-disjoint model (test patients removed from training). See the [model card](MODEL_CARD.md) for intended use and limitations. Research use only, not for clinical decisions.
+
+```bash
+python -m octlens.evaluate --checkpoint outputs/cls_resnet18_oct2017/best.pt
+```
 
 ## Datasets
 

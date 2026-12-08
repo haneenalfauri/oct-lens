@@ -18,7 +18,11 @@ from octlens.explain import GradCAM, last_conv_stage
 from octlens.models.factory import build_model
 
 CHECKPOINT = Path(os.environ.get("OCTLENS_CHECKPOINT", "outputs/cls_resnet18_oct2017/best.pt"))
-CHECKPOINT_URL = os.environ.get("OCTLENS_CHECKPOINT_URL")
+# Trained weights published with the v1.0 GitHub release; downloaded on first run.
+CHECKPOINT_URL = os.environ.get(
+    "OCTLENS_CHECKPOINT_URL",
+    "https://github.com/haneenalfauri/oct-lens/releases/download/v1.0/best.pt",
+)
 
 
 @st.cache_resource

@@ -7,6 +7,11 @@ Research and education: demonstrating OCT classification and evaluating robustne
 ## Model
 - Classifier: ResNet-18 (timm), ImageNet-pretrained, fine-tuned on 224 x 224 B-scans (grayscale repeated to 3 channels). Class-weighted cross-entropy, AdamW, cosine schedule, 20 epochs; checkpoint chosen by validation macro-F1.
 
+## Weights
+- File: [`best.pt`](https://github.com/haneenalfauri/oct-lens/releases/download/v1.0/best.pt) (v1.0 release), a PyTorch checkpoint with the model weights, the training configuration and the class names.
+- License: the weights are released for research and education with this repository. They were fine-tuned from ImageNet-pretrained ResNet-18 weights on OCT2017 (CC BY 4.0); please credit Kermany et al. (2018) when using them.
+- Load with `torch.load(path, weights_only=False)`. Only load checkpoints from sources you trust.
+
 ## Training data
 OCT2017 (Kermany et al., 2018; Spectralis). Patients in the official test set are removed from training, leaving 50,033 training and 5,759 validation B-scans, split by patient. Classes are imbalanced (CNV 19,886; NORMAL 20,569; DME 6,033; DRUSEN 3,545 in training), so the loss is weighted by inverse class frequency. Augmentation: horizontal flips, small shifts and rotations, brightness and contrast jitter.
 
